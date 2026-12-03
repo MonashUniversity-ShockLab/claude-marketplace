@@ -8,10 +8,14 @@ argument-hint: "[app] [Q-ids to include, default all]"
 
 The queue is `<app folder>/FEATURE_QUEUE.md` (written by `/queue`). The point is one version bump, one build and one verification for the whole batch, so implement and test everything from source first and build only at the end.
 
+## 0. Which repo the app lives in
+
+Check `git -C <app folder> rev-parse --show-toplevel`. If it is the app folder itself, the app is its own git clone inside the working repo (typically an app published as an org repo with `/shocklab-core:publish-app`, which the outer repo ignores): run every git command for the app there (`git -C <app folder> ...`), `pull --ff-only` first, and follow that repo's own `CLAUDE.md`; the outer repo gets no commit. Otherwise the app is tracked by the working repo; commit there.
+
 ## 1. Read the queue and settle questions up front
 
 - Pick the app as `/queue` does (named, the only non-empty queue, or ask). Take every item under `## Queued`, or only the IDs the user named.
-- Read the app's README and any entry for the app in the repo's `CLAUDE.md`. From them, note before starting:
+- Read the app's README, its own `CLAUDE.md` if it has one, and any entry for the app in the working repo's `CLAUDE.md` files. From them, note before starting:
   - the environment to build and test in (e.g. a conda env or virtualenv, and any PATH setup it needs);
   - where the version number lives (e.g. `__version__` in the package's `__init__.py`, `package.json`, a `VERSION` file) and the version history list in the README;
   - user-facing docs to update (e.g. a user guide);
@@ -46,5 +50,9 @@ Run the verification the README names (e.g. the built executable's self-test, a 
 ## 5. Close out
 
 - Move each built item from `## Queued` to `## Done` as `- Q-004 · Short title → 0.5 (YYYY-MM-DD)`, with a line on anything built differently from the request or dropped. Items not built stay under Queued.
-- Commit source, docs, tests and the queue file together (`<App> 0.5: Q-004, Q-005, Q-007`, with a one-line summary per item in the body), following the repo's branch rules in its `CLAUDE.md`. Build outputs normally stay out of Git; follow the repo's `.gitignore`. Push only if that is the repo's habit or the user asks.
+- Commit source, docs, tests and the queue file together (`<App> 0.5: Q-004, Q-005, Q-007`, with a one-line summary per item in the body), following the repo's branch rules in its `CLAUDE.md` (in the app's own clone if step 0 found one). If the app keeps a `CHANGELOG.md`, add a `## <version> (<date>)` section for the batch. Build outputs normally stay out of Git; follow the repo's `.gitignore`. Push only if that is the repo's habit or the user asks.
 - Report per item: what changed, how it was tested, and anything left over; give the path of the new build.
+
+## 6. Release (published apps only)
+
+If the app is published as an org repo with GitHub Releases (its README has a "Releasing" section, or it was set up by `/shocklab-core:publish-app`), offer to publish the build as a release and ask before doing it (it is an outward step). On a yes, follow `/shocklab-core:publish-app` in release mode and the app README's release steps (zip the build, `gh release create v<version> ... --target main`, then update the app's card in the library's `applets/` by PR if its install steps, inputs or command line changed).

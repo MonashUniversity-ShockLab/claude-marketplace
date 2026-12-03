@@ -54,4 +54,4 @@ Notes: likely files/functions (a quick Grep is fine, at most a minute or two of 
 
 ## 4. Commit
 
-Commit only the queue file (`Queue <App> Q-004: short title`), following the repo's own branch rules in its `CLAUDE.md` (direct to the default branch, or a branch and PR). Push only if that is the repo's habit or the user asks. Then reply in a line or two: the ID, the title, any open question noted, and how many items are now queued for that app.
+Commit only the queue file (`Queue <App> Q-004: short title`), following the repo's own branch rules in its `CLAUDE.md` (direct to the default branch, or a branch and PR). If the app folder is its own git clone inside the working repo (e.g. an app published with `/shocklab-core:publish-app`: `git -C <app folder> rev-parse --show-toplevel` is the app folder itself), commit in that clone (`git -C <app folder> ...`, pull first) under its own `CLAUDE.md` rules, not in the outer repo. Push only if that is the repo's habit or the user asks. Then reply in a line or two: the ID, the title, any open question noted, and how many items are now queued for that app.
