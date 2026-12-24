@@ -41,11 +41,11 @@ Run `library.py topics`. Its columns are `page, papers, words, updated, queued, 
 - pages flagged `revision due` (10 or more queued, or the oldest more than 21 days old; a maintainer's next `/add-paper` or `/paper-audit` run revises these, and anyone can with `/update-topics`);
 - pages with a **major correction** queued: queue files in `<library>/topics/_queue/` with a heading containing `**major.**` (search for it). List these first, since a major correction means the page currently says something wrong;
 - a table of pages with queued items, largest queue first: page, queued, oldest. If there are more than 15, show the top 15 and give a count for the rest;
-- any queue file whose page doesn't exist in `<library>/topics/` (for example a retired name in `SCHEMA.md` "Retired topic names"). Report it; never fix it here.
+- any queue file whose page doesn't exist in `<library>/topics/` (for example a retired name in `VOCABULARY.md` "Retired topic names"). Report it; never fix it here.
 
 **Pages being revised:** run `paper_claim.py list --topic` (section 4 explains how `paper_claim.py` finds Market; if Market isn't reachable, say this part is unavailable). Report `mine`, `taken` (who, how long ago, branch) and `stale` claims: those pages are being revised by an `/update-topics` or maintainer run, so their queues will shrink once its pull request merges. Give only the count of `done` claims (finished revisions; their claims are kept on purpose, so don't suggest cleaning them up). If the tool says `--topic` is unknown, the clone predates topic claims: say so and skip this.
 
-Pages flagged `over 5k words` are not part of the queue, but mention them in one line, because they are candidates for a split when they are next revised.
+Don't report page length or suggest splitting a page: long pages are read by section, and the library no longer splits pages for length.
 
 ## 3. Note queues
 

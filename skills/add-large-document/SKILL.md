@@ -10,7 +10,7 @@ argument-hint: "[a PDF (local path or its name in Market _Unprocessed); or <hub 
 
 - a **hub note**, the document's one note in the usual sense (it owns the `pdf` field and the BibTeX entry): what the document is, its main results, a chapter map with printed and PDF pages, a coverage table, an index of every figure and table with its PDF page, and how to search the PDF's text;
 - **part notes**, written in full, only for the chapters that matter to the group, picked with the user (`part_of` and `pdf_pages` in their frontmatter; see `<library>/SCHEMA.md`);
-- nothing more for the other chapters. Anyone can find a page in them with `library.py search <hub key> "<regex>"` and read it from the PDF, and a later session can add a part note for any chapter when a question needs it (section 5).
+- nothing more for the other chapters. Anyone can find a page in them with `library.py pdf-search <hub key> "<regex>"` and read it from the PDF, and a later session can add a part note for any chapter when a question needs it (section 5).
 
 **Who may run it, and the cost.** Any lab member, with the same member/maintainer rules as `/add-paper` (a member always ends with a pull request). Before starting, say what it costs: the map (section 2) is about 100–150k tokens; each part note is about 5k tokens per page read, more for scanned pages read as images. Section 3 gives the user a per-chapter estimate before anything expensive runs.
 
@@ -20,7 +20,7 @@ argument-hint: "[a PDF (local path or its name in Market _Unprocessed); or <hub 
 
 - **One document per run.**
 - **Claims.** Claim the document in Market `_Unprocessed/` before reading it, as add-paper section 0a says. A document in Market `_Deferred/` (on-topic, held back) can't be claimed there: ask the user whether to move it back to `_Unprocessed/` (never overwriting), then claim it.
-- **Tools.** This skill needs `library.py search` and `unindexed --pages`, and the `part_of` and `pdf_pages` fields in `SCHEMA.md`. If `library.py --help` doesn't list `search` after pulling, stop: the clone is older than this skill.
+- **Tools.** This skill needs `library.py pdf-search` and `unindexed --pages`, and the `part_of` and `pdf_pages` fields in `SCHEMA.md`. If `library.py --help` doesn't list `pdf-search` after pulling, stop: the clone is older than this skill.
 - **State folder.** All work in progress lives in `<library>/paper_notes/_incoming/<hub key>.large/` (git-ignored with the rest of `_incoming/`): `map.md`, `triage.md`, `hub.md` (the skeleton, until it moves into `paper_notes/`), `parts/<part key>.md` with `parts/<part key>.return.md`, and `hub.return.md`. A results file is written last, so a note without one is unfinished.
 
 ## 0. Resume a cut-off run
@@ -46,7 +46,7 @@ Do this in the main session, or in one `medium` subagent if the session's contex
 3. **Text quality.** Look at about six pages spread through the document and rate the text layer `good`, `rough` (OCR errors but readable) or `poor` (unreadable or missing on many pages). Note what is lost (equations, tables, chart labels are the usual casualties). A `rough` or `poor` layer means part writers must read the pages with equations, tables and charts as images.
 4. **Chapter map** from the contents pages: number, title, printed page range, PDF page range (find each chapter's opening page in the text to get the offset; the offset often changes between chapters, and some documents number pages per chapter, e.g. 6-1). Include front matter, appendices, references and any index.
 5. **Figure and table index.** Search the text page by page for captions (lines starting `FIGURE`, `Figure`, `FIG.`, `TABLE`, `Table` followed by a number) and list each: number, caption (lightly cleaned; mark guesses `(?)`), PDF page. Keep every one: this index is the cheapest, most useful lookup tool the hub gives.
-6. **Overlap.** For each chapter, list existing notes that cover the same ground (`library.py find --text <term>`, `--topics`), and any later document in the library that updates or supersedes it.
+6. **Overlap.** For each chapter, list existing notes that cover the same ground (`library.py search <terms> --papers`, `find --topics`), and any later document in the library that updates or supersedes it.
 7. Write `map.md` in the state folder: identity, hub key, text quality, chapter map, figure and table index, overlap.
 
 ## 3. Triage the chapters with the user
@@ -78,14 +78,14 @@ One `general-purpose` subagent per part, `effort` by tier, in waves of about 4 a
 - its tier, and for a partial part the list of pages to read;
 - add-paper's "Note template", "Results file" and "Rules" sections, copied out in full, the "Project relevance is personal" paragraph with the `<projects>` path and files (or "no project files: leave project-specific text out entirely"), the path of `<library>/SCHEMA.md` and of an existing note to copy the style of;
 - the differences for a part note, below;
-- an instruction **not** to rename the PDF, edit topic pages, data tables, `SCHEMA.md`, `INDEX.md` or `references.bib`, or commit.
+- an instruction **not** to rename the PDF, edit topic pages, data tables, `SCHEMA.md`, `TOPICS.md`, `INDEX.md` or `references.bib`, or commit.
 
 **How a part note differs from a paper note:**
 
 - **Frontmatter** as `SCHEMA.md` gives for part notes: `part_of` (the hub key), `pdf_pages` (`[first, last]`, PDF pages), `pdf: ""` and `bib: {}`. Title `<document title>, Ch. <N>: <chapter title>`; authors, year, type and venue of the document (the chapter's own authors if it names them); its own `data`, `methods`, `flow`, `phenomena` and `topics` tags for what the chapter covers; `cites` left `[]`.
 - **Header**: under the title, instead of the PDF embed, a line `Part of [<document short title>](<hub key>.md), Ch. <N>, PDF pp. <a>–<b> (printed <x>–<y>)`.
 - **Reading**: wherever the text layer garbles an equation, table or chart, read that page as an image (Read tool, `pages`, at most 20 per call). Always do so for pages with key equations and design charts. Design charts are often the document's real content: record each one's axes, parameters and range, and digitise a few points into a data row where a table in `<library>/data/README.md` fits (`how: figure`).
-- **Page references** are PDF pages of the hub's PDF (SCHEMA "Large documents"), so `search`, `datacheck` and the Read tool all land on them directly. Where the printed page differs, add it: `(p. 214; printed 6-12)`. A data row's `page` column takes the same form.
+- **Page references** are PDF pages of the hub's PDF (SCHEMA "Large documents"), so `pdf-search`, `datacheck` and the Read tool all land on them directly. Where the printed page differs, add it: `(p. 214; printed 6-12)`. A data row's `page` column takes the same form.
 - **Length**: core parts about 150–300 words per page read, up to about 8,000 words; partial parts 1,000–2,500 words. Never pad.
 - **Overlap**: say where existing notes already cover the same material, link them, and spend the words on what this document adds or does differently (and where a later document in the library has updated it).
 - **Files**: the note at `<state folder>/parts/<part key>.md`, written as if it were already in `paper_notes/` (links like `<other key>.md`), and its results file at `<state folder>/parts/<part key>.return.md`, written last.
@@ -106,7 +106,7 @@ After the last wave, finish the hub with one `high` subagent, or in the main ses
 ## Key findings         (its main methods, design rules and numbers, each with a page ref and a link to the part note that covers it)
 ## Relevance to this project  (heading kept verbatim, as in add-paper's template)
 ## Coverage             (table: Ch. | title | printed pp. | PDF pp. | part note (link) or "map only" | one-line content)
-## How to look things up  (`library.py search <hub key> "<regex>"` prints PDF pages with matching lines; then read the page with the Read tool and `pages`; useful search terms, and OCR misspellings seen in this document; `/add-large-document <hub key> --chapter <N>` adds a part note)
+## How to look things up  (`library.py pdf-search <hub key> "<regex>"` prints PDF pages with matching lines; then read the page with the Read tool and `pages`; useful search terms, and OCR misspellings seen in this document; `/add-large-document <hub key> --chapter <N>` adds a part note)
 ## Figure and table index  (by chapter: number, caption, PDF page; mark the ones the part notes discuss)
 ## Key equations and methods  (one line each: what it gives, page, part note link)
 ## Notation             (only if the document keeps one notation throughout)
@@ -132,4 +132,4 @@ Follow add-paper section 3 (steps 0 to 8), its "Push" and its "File the PDFs on 
 
 ## 7. Report
 
-List the hub note (link, old → new PDF filename, page count, text quality); each part note (link, chapter, pages, tier); the chapters left map-only, with a one-line reminder that `library.py search <hub key> "<regex>"` reaches them and `/add-large-document <hub key> --chapter <N>` adds one later; the topic contributions queued; the data rows added; the parts to check against the PDF; what the run cost (tokens, if the session can tell); and the Market filing state and any claims the user still holds, as add-paper's final report does.
+List the hub note (link, old → new PDF filename, page count, text quality); each part note (link, chapter, pages, tier); the chapters left map-only, with a one-line reminder that `library.py pdf-search <hub key> "<regex>"` reaches them and `/add-large-document <hub key> --chapter <N>` adds one later; the topic contributions queued; the data rows added; the parts to check against the PDF; what the run cost (tokens, if the session can tell); and the Market filing state and any claims the user still holds, as add-paper's final report does.
