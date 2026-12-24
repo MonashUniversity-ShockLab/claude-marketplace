@@ -9,17 +9,17 @@
     "./managed-agents/pr-agent/agent.md": {
       "kind": "agent",
       "id": "agent_01LmfY5vkfC5KZX1xKWGMjYd",
-      "version": "10",
-      "hash": "f5999ce44b6f36c349933fd9f3b73cdd",
-      "remote_hash": "acb764a7a7173ac2cb19c1a09adf3281",
-      "stamp": "10"
+      "version": "11",
+      "hash": "af4abb67ba983f0a522537bec1a904e8",
+      "remote_hash": "b9c572f1594b0177e795c9beb16abd8f",
+      "stamp": "11"
     },
     "./managed-agents/pr-agent/deployment-hourly.yaml": {
       "kind": "deployment",
       "id": "depl_01EbZV1SohiPntjBKyL6QMK6",
-      "hash": "c17f729db6c02a6dda3beb8211764072",
-      "remote_hash": "c17f729db6c02a6dda3beb8211764072",
-      "stamp": "2026-11-17T04:59:42.110680Z"
+      "hash": "229fc14ac7e76287ce5d2b118be63a6b",
+      "remote_hash": "6a2466de45b571a9b135d1accbebdc6e",
+      "stamp": "2026-12-24T05:51:52.422427Z"
     },
     "./managed-agents/pr-agent/environment.yaml": {
       "kind": "environment",
