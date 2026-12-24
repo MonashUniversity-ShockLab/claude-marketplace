@@ -7,7 +7,7 @@ anything private. The notes go in as proposals through the core of SKILL.md (sec
 papers are copied to Market `_Unprocessed` (step 5).
 
 SKILL.md section 0 has run: `<library>` is the clone, up to date on `main`, and you know the
-member's login. The library's `CLAUDE.md` is the authority on where things go, naming and
+member's login. The library's `CONTRIBUTING.md` is the authority on where things go, naming and
 provenance; read it now and follow it over anything here.
 
 **Ground rules for this mode**
@@ -23,7 +23,7 @@ provenance; read it now and follow it over anything here.
 - **Ask before writing anywhere shared.** Show the plan and wait for a yes before handing
   items to the core (which asks again on its approval table) and before the Market copy.
 - **The paper library changes only through its own skills.** `paper_notes/`, `topics/`,
-  `data/`, `INDEX.md` and `references.bib` change only through `/add-paper` (open to every
+  `data/`, `TOPICS.md`, `INDEX.md` and `references.bib` change only through `/add-paper` (open to every
   member) and the other library skills. Papers go to Market `_Unprocessed` first; insights
   about a paper go in the proposal PR's description as "Suggested library updates", never
   straight into those folders.
@@ -32,7 +32,7 @@ provenance; read it now and follow it over anything here.
 
 - A Python 3.8+ to run `"<library>/tools/paper_import.py"` (stdlib only; `pdftotext` from
   Poppler, if installed, adds DOI matching).
-- Market mounted, for the papers part. Find it as the library's `CLAUDE.md` says ("Finding
+- Market mounted, for the papers part. Find it as the library's `CONTRIBUTING.md` says ("Finding
   the Market drive"); if it isn't mounted, do the knowledge part and leave the papers for
   later.
 
@@ -157,7 +157,7 @@ The papers (step 5) can be done before or after.
    `python "<library>/tools/library.py" find --author <first-author surname> --since <year-1> --until <year+1>`,
    and grep `paper_notes/` for the DOI. A match is a duplicate; drop it.
 
-3. **Name each one** `Authors_Year_Title.pdf`, the convention in the library's `CLAUDE.md`
+3. **Name each one** `Authors_Year_Title.pdf`, the convention in the library's `CONTRIBUTING.md`
    and `/add-paper`, using the authors, year and title printed on the paper (not the old
    filename or PDF metadata):
    - Authors: surnames joined by hyphens: one author `Tam`, two `Raiola-Kriegseis`, three

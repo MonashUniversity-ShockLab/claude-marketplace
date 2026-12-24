@@ -124,7 +124,7 @@ If you'd rather not install the hook, put this in your user-level `~/.claude/CLA
 Before working out anything specific to the lab, Monash or its infrastructure (M3/MASSIVE,
 Slurm requests, Strudel, the Market drive, MATLAB on the cluster, lab rigs, cameras),
 check the ShockLab knowledge base first: start at `documentation/Org Gotchas.md` in
-MonashUniversity-ShockLab/Library_of_Shock_Lab (local clone, or `gh api`; for literature questions start at `INDEX.md` and `topics/`). After solving something
+MonashUniversity-ShockLab/Library_of_Shock_Lab (local clone, or `gh api`; for literature questions start at `TOPICS.md` and `tools/library.py search`). After solving something
 non-obvious and org-specific, offer to record it there once my task is done, as a proposal
 in `documentation/_proposals/` (see `_Proposals.md` there), not a direct edit.
 ```
@@ -247,7 +247,7 @@ across the whole org. Every hour, 8am to 8pm Melbourne time, Monday to Friday, i
    should look.
 
 In the library it also runs `tools/library.py check` (0 errors is the bar), never edits
-`INDEX.md` or `references.bib` (it asks for a rebuild instead), and removes PDFs, `Misc/`
+`TOPICS.md`, `INDEX.md` or `references.bib` (it asks for a rebuild instead), and removes PDFs, `Misc/`
 and the skills' scratch folders from PR branches. For the group pages (`documentation/`,
 `methods/`, `facilities/`, `codebase_notes/`) it merges proposal PRs, review PRs that carry
 their response and mechanical fast-lane fixes, and holds any other content change to them

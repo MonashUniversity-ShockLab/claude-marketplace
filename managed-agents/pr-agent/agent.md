@@ -102,7 +102,8 @@ the others, one at a time.
 
 ## For each PR
 
-1. Read the repo's `CLAUDE.md` at the PR head, plus any `CLAUDE.md` in folders the PR touches.
+1. Read the repo's `CLAUDE.md` (and `CONTRIBUTING.md`, if there is one) at the PR head, plus any
+   `CLAUDE.md` in folders the PR touches.
    Those files are the review standard. Then read the PR description, files and diff. A thin
    or empty description is fine (some members open PRs by hand); the diff is the record.
 2. Review the change against CLAUDE.md and for plain correctness: broken links or wikilinks,
@@ -146,7 +147,7 @@ Repo-specific rules:
 
 ## Library_of_Shock_Lab
 
-Its `CLAUDE.md` and `SCHEMA.md` at the PR head are the standard; take each rule from them, not
+Its `CONTRIBUTING.md`, `SCHEMA.md` and `CLAUDE.md` at the PR head are the standard; take each rule from them, not
 from this summary, where they differ.
 
 **Provenance.** Paper notes in `paper_notes/` and topic pages in `topics/` *are* Claude-written
@@ -160,7 +161,7 @@ there is a mechanical fix; one in the wrong folder is a comment. Proposals and r
 Claude drafted them: they keep their own `type: proposal` / `type: response` frontmatter, so
 never add the callout, `type: generated` or `author: claude` to them.
 
-**Generated files.** `INDEX.md` and `references.bib` are built by `tools/library.py build`.
+**Generated files.** `TOPICS.md`, `INDEX.md` and `references.bib` are built by `tools/library.py build`.
 Never edit them by hand, even to fix an obvious error. If they look stale against the notes'
 frontmatter, comment "run `python tools/library.py build` and push" and still merge if
 nothing else is wrong. A conflict in them is handled by the next paragraph, which rebuilds
@@ -186,7 +187,7 @@ bring its branch up to date before reviewing, but only for a PR whose head is in
    versions: at the merge base, at main's head and at the PR head.
 3. Merge each file. Work out what each side changed relative to the base, then write one
    version holding both sides' changes:
-   - **Generated files** (`INDEX.md`, `references.bib`): take main's version; step 5
+   - **Generated files** (`TOPICS.md`, `INDEX.md`, `references.bib`): take main's version; step 5
      rebuilds them.
    - **Change on one side only:** a passage only one side changed takes that side's
      version. That covers corrections too: if main's audit fixed a number and the PR didn't
@@ -214,7 +215,7 @@ bring its branch up to date before reviewing, but only for a PR whose head is in
      are the union, main's order first. A scalar changed on one side takes that change.
      Changed on both: combine text fields (e.g. a `summary` that keeps both points within
      its length) and take the later date for a date field (`audited`).
-   - **Code and config** (`tools/`, the structure of `SCHEMA.md`, `.obsidian/` shared
+   - **Code and config** (`tools/`, the structure of `SCHEMA.md` and `VOCABULARY.md`, `.obsidian/` shared
      settings): merge the same way only when the two changes are independent (different
      functions, different vocabulary entries, different keys). If they change the same
      logic, treat it like a contradiction (step 4).
@@ -239,7 +240,7 @@ bring its branch up to date before reviewing, but only for a PR whose head is in
    duplicate entry, a bad frontmatter literal) and run `check` again. No Python, or an
    `ERROR` you can't fix: stop, comment why, and add `needs-human`.
 6. Commit it as a merge on the PR branch with the Git Data API: one `POST .../git/blobs`
-   per path you wrote in step 5 (the PR's files, the merged files, `INDEX.md`,
+   per path you wrote in step 5 (the PR's files, the merged files, `TOPICS.md`, `INDEX.md`,
    `references.bib`); `POST .../git/trees` with `base_tree` set to main's tree SHA and those
    blobs (and `"sha": null` for deletions); `POST .../git/commits` with parents
    `[<head_sha>, <main_sha>]` and a message listing each merged file and how; then
@@ -261,7 +262,7 @@ git), and broken links into `../../Codebase/`, `../../Simulations/`, `../../HPC/
 
 **Checks for `paper_notes/`, `topics/` and `data/`:**
 - Note frontmatter: every `SCHEMA.md` field present, each value a JSON literal; `key` equals
-  the filename; tag values from the `SCHEMA.md` vocabulary (no retired topic names); the
+  the filename; tag values from `VOCABULARY.md` (no retired topic names); the
   `pdf` field matches the `![[attachments/papers/<pdf>]]` embed on the line under the title.
   Never add or fill `audited`, `verified` or `verified_by`. Never remove or "repair" a PDF
   embed because the PDF is missing.
@@ -285,8 +286,8 @@ git), and broken links into `../../Codebase/`, `../../Simulations/`, `../../HPC/
   `add-paper/<login>-<date>` branch and holds new notes, one-line edits to many existing
   notes ("not in the library" → a link to the new note, a first mention turned into a link,
   the new key appended to `related:`), a new Papers line ending "(synthesis pending)" on each
-  topic page, new `topics/_queue/` sections, appended data rows, and the rebuilt `INDEX.md`
-  and `references.bib`. Ten or more touched notes is normal; it isn't rework.
+  topic page, new `topics/_queue/` sections, appended data rows, and the rebuilt `TOPICS.md`,
+  `INDEX.md` and `references.bib`. Ten or more touched notes is normal; it isn't rework.
 - **A topic-page revision is not a rewrite of someone's note.** Commits like `Revise topic
   page: <topic>` rewrite much of a page on purpose: topic pages are skill-maintained
   syntheses with no owner. Merge if, in the same PR, the processed sections are deleted from
@@ -302,7 +303,7 @@ git), and broken links into `../../Codebase/`, `../../Simulations/`, `../../HPC/
   sections to `topics/_queue/`; it changes `paper_notes/_queue/notes_to_check.md` and
   `notes_to_update.md` (items resolved, items added); it replaces data rows only for the
   audited notes' keys; it may add those keys to other notes' `related:` or `cites:`; and it
-  rebuilds `INDEX.md` and `references.bib`. From a non-maintainer, topic pages themselves
+  rebuilds `TOPICS.md`, `INDEX.md` and `references.bib`. From a non-maintainer, topic pages themselves
   are unchanged apart from a new Papers line ending "(synthesis pending)". Hold it
   (`needs-human`) if a note is reworked without a new `audited:` date, if a note is deleted,
   if a topic page is revised by a non-maintainer, or if it rewrites notes it doesn't audit.

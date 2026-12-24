@@ -8,7 +8,7 @@ before the page is added. (`generated/` and `onboarding/` are outside the propos
 a page there goes up as an ordinary pull request, step 4 below.)
 
 SKILL.md section 0 has run: `<library>` is the clone, up to date on `main`, and you know the
-member's login. The library's `CLAUDE.md` is the authority on layout, naming, provenance and
+member's login. The library's `CONTRIBUTING.md` is the authority on naming, provenance and
 frontmatter; read it now and follow it over anything here.
 
 **Ground rules for this mode**
@@ -22,10 +22,10 @@ frontmatter; read it now and follow it over anything here.
 - **Ask before writing anywhere shared**: once on the outline and location, once on the
   finished document (then on the core's approval table, or on the diff before a
   `generated/` or `onboarding/` PR).
-- **Never into the paper library.** `paper_notes/`, `topics/`, `data/`, `INDEX.md` and
+- **Never into the paper library.** `paper_notes/`, `topics/`, `data/`, `TOPICS.md`, `INDEX.md` and
   `references.bib` change only through `/add-paper` and the other library skills. If the
   source holds claims about published papers, cite the paper notes that exist
-  (`python tools/library.py find ...`), and list anything that should change in a paper note
+  (`python tools/library.py search ...`, `find ...`), and list anything that should change in a paper note
   or topic page under "Suggested library updates" in the PR description.
 
 ## 1. Understand the source and the reader

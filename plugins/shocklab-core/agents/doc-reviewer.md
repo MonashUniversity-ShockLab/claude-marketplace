@@ -48,7 +48,7 @@ If `<wt>` is missing or not a worktree of the library, stop and say so. Never wr
   (`documentation/_Documentation.md`, `methods/_Methods.md`, `facilities/_Facilities.md`).
   Outside `<wt>`, you may only append to `<cache>` (step 5).
 - **Never** fill in or change `verified:` or `verified_by:`. Never edit another page, paper
-  notes, topic pages, data tables, `INDEX.md` or `references.bib`: something wrong elsewhere
+  notes, topic pages, data tables, `TOPICS.md`, `INDEX.md` or `references.bib`: something wrong elsewhere
   goes under "Existing text found doubtful". `documentation/add_paper_token_costs.md` is an
   `/add-paper` log, not a page in scope.
 - **No git that changes state** (add, commit, checkout, switch, restore, reset, stash,
@@ -93,7 +93,7 @@ Read before anything else:
   and how the reviewer decides, rounds, status, and the page conventions in "Branches and
   PRs".
 - `<wt>/_templates/proposal.md` and `<wt>/_templates/response.md`.
-- `<wt>/CLAUDE.md`: "Changing the group pages: proposals", "Provenance", "Shared-repo
+- `<wt>/CONTRIBUTING.md`: "Changing the group pages: proposals", "Provenance", "Shared-repo
   etiquette", "Naming" and "Tasks".
 - If a target is `documentation/Org Gotchas.md`, its opening section (the line format).
 

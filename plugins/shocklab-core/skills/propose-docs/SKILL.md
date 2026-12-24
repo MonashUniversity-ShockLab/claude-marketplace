@@ -33,7 +33,7 @@ The process page `documentation/_proposals/_Proposals.md` and the templates
 `_templates/proposal.md` and `_templates/response.md`, in the member's library clone, are
 the authority on file names, point IDs, verdicts, rounds, statuses and branches. Read them
 at the start of every run and follow them over anything here; this skill only says how to
-act on them. The library's `CLAUDE.md` is the authority on page conventions (naming,
+act on them. The library's `CONTRIBUTING.md` is the authority on page conventions (naming,
 provenance callouts, derived / asserted / inferred, `authors:`, the Org Gotchas line format).
 
 **Ground rules**
@@ -156,7 +156,7 @@ mechanical part by the fast lane and the rest as a proposal.
 
   Prefer adding to an existing page over a near-duplicate page. A **new page** is a
   `## <folder>/<Title>.md (new page)` target: its first point gives the placement (path,
-  named as the library's `CLAUDE.md` says; frontmatter and opening callout for its folder;
+  named as the library's `CONTRIBUTING.md` says; frontmatter and opening callout for its folder;
   the row for the folder's index page; the nearest existing page and why it doesn't fit),
   and each section of the page is one further point. `methods/` and `facilities/` pages are
   human-written (`type: note`, `owner: MonashUniversity-ShockLab`, `authors:` the member),

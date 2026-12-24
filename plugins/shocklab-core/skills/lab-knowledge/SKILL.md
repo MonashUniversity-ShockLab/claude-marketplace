@@ -8,8 +8,9 @@ description: Check the ShockLab knowledge base BEFORE working out anything speci
 The lab's shared knowledge lives in the private repo
 `MonashUniversity-ShockLab/Library_of_Shock_Lab` (formerly `knowledge`; GitHub redirects
 the old name), an Obsidian vault of Markdown notes that is also the group's paper library.
-Its `CLAUDE.md` is the authority on layout, naming and provenance rules, and `SCHEMA.md`
-on the paper notes' frontmatter; read them before writing anything, and follow them over
+Its `CLAUDE.md` (layout, where to look), `CONTRIBUTING.md` (naming, provenance and the other
+rules for changing anything) and `SCHEMA.md` (the paper notes' frontmatter) are the
+authority; read the parts that apply before writing anything, and follow them over
 anything here.
 
 The point of it: **nobody in the lab should have to work out the same org-specific thing
@@ -41,10 +42,10 @@ Keep this quick — a few seconds, not a research project:
 2. If not, grep the clone for the key terms (`grep -ril "cpus-per-task" .` or similar)
    and read the hits. Use the "Where to look for what" table in the vault's `CLAUDE.md`
    to pick folders: `methods/`, `facilities/`, `documentation/`, `onboarding/`.
-   For the literature: `INDEX.md` lists every paper and topic page with a one-line
-   scope; `topics/` holds the cross-paper reviews (read `topics/_queue/<topic>.md` too,
-   if present), `paper_notes/` one note per paper, and `data/` numbers collected across
-   papers. For anything more than a quick lookup, use `/lit` (shocklab-library plugin).
+   `python tools/library.py search <words> --in docs` ranks passages from those folders.
+   For the literature: `TOPICS.md` lists the cross-paper reviews, `library.py show <page>`
+   prints the main parts of one with its queued corrections, `library.py search <words>`
+   searches them and the paper notes, and `data/` holds numbers collected across papers. For anything more than a quick lookup, use `/lit` (shocklab-library plugin).
 3. If you find it, use it and tell the user which note it came from. Treat anything with
    `type: generated` and an empty `verified:` as unverified, and say so.
 4. If nothing covers it, say that briefly and carry on with the task.
@@ -128,7 +129,7 @@ How to use them:
 
 ## 5. Rules for any write
 
-- Follow the vault's `CLAUDE.md`: templates in `_templates/`, naming rules, frontmatter.
+- Follow the vault's `CONTRIBUTING.md`: templates in `_templates/`, naming rules, frontmatter.
 - **`documentation/` (incl. Org Gotchas), `methods/`, `facilities/`, `codebase_notes/`:**
   every addition or change, by anyone, maintainers included, goes through `/propose-docs`
   (see `documentation/_proposals/_Proposals.md`), apart from the mechanical fast lane in
